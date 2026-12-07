@@ -1,0 +1,8 @@
+enum Driver:
+    SQLITE
+    POSTGRES
+
+type Row = Strings
+type Rows = Array<Strings>
+
+struct Db:
