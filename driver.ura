@@ -6,3 +6,11 @@ type Row = Strings
 type Rows = Array<Strings>
 
 struct Db:
+    kind Driver
+    sqlite Sqlite
+    open bool
+
+    use "./execute"
+
+    pub fn create(kind Driver) Db:
+        empty Sqlite
