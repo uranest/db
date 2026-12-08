@@ -14,3 +14,10 @@ struct Db:
 
     pub fn create(kind Driver) Db:
         empty Sqlite
+        return {kind: kind, sqlite: empty, open: False}
+
+    fn open(path String) Status:
+        if self.kind == Driver::POSTGRES:
+            return Status::fail("db: POSTGRES not wired yet\n")
+        if self.kind != Driver::SQLITE:
+            return Status::fail("db: unknown driver\n")
