@@ -21,3 +21,11 @@ struct Db:
             return Status::fail("db: POSTGRES not wired yet\n")
         if self.kind != Driver::SQLITE:
             return Status::fail("db: unknown driver\n")
+        match Sqlite::open(path):
+            case fail(e):
+                return Status::fail(e)
+            case pending():
+                return Status::fail("db: open pending\n")
+            case ok(s):
+                self.sqlite = s
+                self.open = True
