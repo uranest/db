@@ -29,3 +29,11 @@ struct Db:
             case ok(s):
                 self.sqlite = s
                 self.open = True
+                return Status::ok(0)
+
+    fn connect(path String) Status:
+        return self.open(path)
+
+    fn exec(sql String) Status:
+        if not self.open:
+            return Status::fail("db: not open\n")
