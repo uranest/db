@@ -37,3 +37,11 @@ struct Db:
     fn exec(sql String) Status:
         if not self.open:
             return Status::fail("db: not open\n")
+        return self.sqlite.exec(sql)
+
+    fn query(sql String) Promise<Rows>:
+        if not self.open:
+            return Promise::fail("db: not open\n")
+        return self.sqlite.query(sql)
+
+    fn changes() i32:
