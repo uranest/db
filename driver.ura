@@ -45,3 +45,10 @@ struct Db:
         return self.sqlite.query(sql)
 
     fn changes() i32:
+        if not self.open:
+            return 0
+        return self.sqlite.changes()
+
+    fn close() Status:
+        if not self.open:
+            return Status::ok(0)
