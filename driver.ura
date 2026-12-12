@@ -52,3 +52,11 @@ struct Db:
     fn close() Status:
         if not self.open:
             return Status::ok(0)
+        match self.sqlite.close():
+            case fail(e):
+                return Status::fail(e)
+            case pending():
+                return Status::fail("db: close pending\n")
+            case ok(_):
+                self.open = False
+                return Status::ok(0)
