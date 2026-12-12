@@ -60,3 +60,11 @@ struct Db:
             case ok(_):
                 self.open = False
                 return Status::ok(0)
+
+    fn shutdown() Status:
+        return self.close()
+
+operator = (left &Db, right &Db):
+    left.kind = right.kind
+    left.sqlite = right.sqlite
+    left.open = right.open
