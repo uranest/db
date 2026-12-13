@@ -1,0 +1,14 @@
+fn execute(q Query) Promise<Rows>:
+    sql String = q.sql()
+    if sql.size == 0:
+        return Promise::fail("db: bad query cmd\n")
+    if q.cmd == "select":
+        return self.query(sql)
+    match self.exec(sql):
+        case fail(e):
+            return Promise::fail(e)
+        case pending():
+            return Promise::pending()
+        case ok(_):
+    empty Rows
+    return Promise::ok(empty)
