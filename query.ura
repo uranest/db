@@ -1,0 +1,39 @@
+struct Query:
+    cmd String
+    table String
+    cols String
+    where String
+    values String
+    set String
+    order String
+    body String
+
+    fn cols_csv() String:
+        if self.cols.size == 0:
+            return "*"
+        return self.cols
+
+    fn sql() String:
+        if self.cmd == "select":
+            return self.select_sql()
+        if self.cmd == "insert":
+            return self.insert_sql()
+        if self.cmd == "update":
+            return self.update_sql()
+        if self.cmd == "delete":
+            return self.delete_sql()
+        if self.cmd == "create":
+            return self.create_sql()
+        return ""
+
+    use "./sql"
+
+operator = (left &Query, right &Query):
+    left.cmd = right.cmd
+    left.table = right.table
+    left.cols = right.cols
+    left.where = right.where
+    left.values = right.values
+    left.set = right.set
+    left.order = right.order
+    left.body = right.body
