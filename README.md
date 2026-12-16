@@ -9,3 +9,13 @@ Database facade for Ura. Today: SQLite. Same `Db` shape for more drivers later.
   Db::create(Driver::SQLITE)
      │
      ▼
+  @/sqlite  →  libsqlite3
+```
+
+## Install
+
+```
+ura install db
+```
+
+Pulls `@/sqlite` (and `@/core` / `@/cstd`).
