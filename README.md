@@ -19,3 +19,14 @@ ura install db
 ```
 
 Pulls `@/sqlite` (and `@/core` / `@/cstd`).
+
+## Open and run SQL
+
+```ura
+use "@/db"
+
+db Db = Db::create(Driver::SQLITE)
+match db.connect("app.db"):
+    case ok(_): db.exec("create table t(x integer)")
+db.shutdown()
+```
