@@ -30,3 +30,13 @@ match db.connect("app.db"):
     case ok(_): db.exec("create table t(x integer)")
 db.shutdown()
 ```
+
+## Query helper
+
+```ura
+q Query = {cmd: "select", table: "t", cols: "x"}
+match db.execute(q):
+    case ok(rows): io::out($"rows={rows.size}\n")
+    case fail(e):  io::err(e.chars())
+```
+
