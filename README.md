@@ -40,3 +40,14 @@ match db.execute(q):
     case fail(e):  io::err(e.chars())
 ```
 
+## Drivers
+
+| Enum | Status |
+|---|---|
+| `Driver::SQLITE` | works |
+| `Driver::POSTGRES` | reserved |
+
+## See also
+
+- [uranest/sqlite](https://github.com/uranest/sqlite) — raw bindings
+- [uranest/booking](https://github.com/uranest/booking)
