@@ -2,7 +2,7 @@
 //
 //     db Db = Db::create(Driver::SQLITE)
 //     match db.connect("app.db"):
-//         case ok(_): db.exec("create table t(x integer)")
+//         db.exec("create table t(x integer)")
 //     db.shutdown()
 
 use "@/core"

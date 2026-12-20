@@ -28,15 +28,22 @@ use "@/db"
 
 db Db = Db::create(Driver::SQLITE)
 match db.connect("app.db"):
-    case ok(_): db.exec("create table t(x integer)")
+    db.exec("create table t(x integer)")
 db.shutdown()
 ```
 
-Postgres `connect` takes conninfo:
+Postgres `connect` takes `Login`:
 
 ```ura
 db Db = Db::create(Driver::POSTGRES)
-db.connect("host=127.0.0.1 port=5432 user=ura password=ura dbname=ura")
+login Login = {
+    host: "127.0.0.1",
+    port: 5432,
+    user: "ura",
+    password: "ura",
+    name: "ura"
+}
+db.connect(login)
 ```
 
 ## Query helper
@@ -47,6 +54,17 @@ match db.execute(q):
     case ok(rows): io::out($"rows={rows.size}\n")
     case fail(e):  io::err(e.chars())
 ```
+
+Bound values:
+
+```ura
+args Array<String>
+args.push("ada")
+db.execParams("insert into t(name) values (?)", args)
+```
+
+Postgres uses `$1`, `$2`. SQLite uses `?`.
+
 
 ## Drivers
 

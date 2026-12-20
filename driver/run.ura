@@ -12,6 +12,20 @@ fn query(sql String) Promise<Rows>:
         return self.postgres.query(sql)
     return self.sqlite.query(sql)
 
+fn execParams(sql String, args Array<String>) Status:
+    if not self.open:
+        return Status::fail("db: not open\n")
+    if self.kind == Driver::POSTGRES:
+        return self.postgres.execParams(sql, args)
+    return self.sqlite.execParams(sql, args)
+
+fn queryParams(sql String, args Array<String>) Promise<Rows>:
+    if not self.open:
+        return Promise::fail("db: not open\n")
+    if self.kind == Driver::POSTGRES:
+        return self.postgres.queryParams(sql, args)
+    return self.sqlite.queryParams(sql, args)
+
 fn changes() i32:
     if not self.open:
         return 0
