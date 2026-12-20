@@ -1,6 +1,6 @@
-fn select_sql() String:
+fn selectSql() String:
     sql String = "select "
-    sql.join(self.cols_csv().chars())
+    sql.join(self.colsCsv().chars())
     sql.join(" from ")
     sql.join(self.table.chars())
     if self.where.size > 0:
@@ -11,16 +11,16 @@ fn select_sql() String:
         sql.join(self.order.chars())
     return sql
 
-fn insert_sql() String:
+fn insertSql() String:
     sql String = "insert into "
     sql.join(self.table.chars())
     sql.join("(")
-    sql.join(self.cols_csv().chars())
+    sql.join(self.colsCsv().chars())
     sql.join(") values ")
     sql.join(self.values.chars())
     return sql
 
-fn update_sql() String:
+fn updateSql() String:
     sql String = "update "
     sql.join(self.table.chars())
     sql.join(" set ")
@@ -30,7 +30,7 @@ fn update_sql() String:
         sql.join(self.where.chars())
     return sql
 
-fn delete_sql() String:
+fn deleteSql() String:
     sql String = "delete from "
     sql.join(self.table.chars())
     if self.where.size > 0:
@@ -38,7 +38,7 @@ fn delete_sql() String:
         sql.join(self.where.chars())
     return sql
 
-fn create_sql() String:
+fn createSql() String:
     sql String = "create table if not exists "
     sql.join(self.table.chars())
     sql.join("(")

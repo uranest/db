@@ -1,6 +1,6 @@
 # db
 
-Database facade for Ura. Today: SQLite. Same `Db` shape for more drivers later.
+Database facade for Ura. SQLite and Postgres. Same `Db` shape for more drivers later.
 
 ```
   your app
@@ -10,6 +10,7 @@ Database facade for Ura. Today: SQLite. Same `Db` shape for more drivers later.
      │
      ▼
   @/sqlite  →  libsqlite3
+  @/postgres → libpq
 ```
 
 ## Install
@@ -18,7 +19,7 @@ Database facade for Ura. Today: SQLite. Same `Db` shape for more drivers later.
 ura install db
 ```
 
-Pulls `@/sqlite` (and `@/core` / `@/cstd`).
+Pulls `@/sqlite`, `@/postgres` (and `@/core` / `@/cstd`).
 
 ## Open and run SQL
 
@@ -29,6 +30,13 @@ db Db = Db::create(Driver::SQLITE)
 match db.connect("app.db"):
     case ok(_): db.exec("create table t(x integer)")
 db.shutdown()
+```
+
+Postgres `connect` takes conninfo:
+
+```ura
+db Db = Db::create(Driver::POSTGRES)
+db.connect("host=127.0.0.1 port=5432 user=ura password=ura dbname=ura")
 ```
 
 ## Query helper
@@ -45,9 +53,10 @@ match db.execute(q):
 | Enum | Status |
 |---|---|
 | `Driver::SQLITE` | works |
-| `Driver::POSTGRES` | reserved |
+| `Driver::POSTGRES` | works |
 
 ## See also
 
 - [uranest/sqlite](https://github.com/uranest/sqlite) — raw bindings
+- [uranest/postgres](https://github.com/uranest/postgres) — raw bindings
 - [uranest/booking](https://github.com/uranest/booking)

@@ -8,22 +8,22 @@ struct Query:
     order String
     body String
 
-    fn cols_csv() String:
+    fn colsCsv() String:
         if self.cols.size == 0:
             return "*"
         return self.cols
 
     fn sql() String:
         if self.cmd == "select":
-            return self.select_sql()
+            return self.selectSql()
         if self.cmd == "insert":
-            return self.insert_sql()
+            return self.insertSql()
         if self.cmd == "update":
-            return self.update_sql()
+            return self.updateSql()
         if self.cmd == "delete":
-            return self.delete_sql()
+            return self.deleteSql()
         if self.cmd == "create":
-            return self.create_sql()
+            return self.createSql()
         return ""
 
     use "./sql"

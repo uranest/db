@@ -1,4 +1,4 @@
-// uranest/db — driver facade over @/sqlite (postgres later).
+// uranest/db — driver facade over @/sqlite and @/postgres.
 //
 //     db Db = Db::create(Driver::SQLITE)
 //     match db.connect("app.db"):
@@ -7,6 +7,7 @@
 
 use "@/core"
 use "@/sqlite"
+use "@/postgres"
 
 use "./query"
 use "./driver"

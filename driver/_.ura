@@ -1,0 +1,21 @@
+enum Driver:
+    SQLITE
+    POSTGRES
+
+type Row = Strings
+type Rows = Array<Strings>
+
+struct Db:
+    kind Driver
+    sqlite Sqlite
+    postgres Postgres
+    open bool
+
+    use "./open"
+    use "./run"
+
+operator = (left &Db, right &Db):
+    left.kind = right.kind
+    left.sqlite = right.sqlite
+    left.postgres = right.postgres
+    left.open = right.open

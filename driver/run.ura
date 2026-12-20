@@ -1,0 +1,35 @@
+fn exec(sql String) Status:
+    if not self.open:
+        return Status::fail("db: not open\n")
+    if self.kind == Driver::POSTGRES:
+        return self.postgres.exec(sql)
+    return self.sqlite.exec(sql)
+
+fn query(sql String) Promise<Rows>:
+    if not self.open:
+        return Promise::fail("db: not open\n")
+    if self.kind == Driver::POSTGRES:
+        return self.postgres.query(sql)
+    return self.sqlite.query(sql)
+
+fn changes() i32:
+    if not self.open:
+        return 0
+    if self.kind == Driver::POSTGRES:
+        return self.postgres.changes()
+    return self.sqlite.changes()
+
+fn execute(q Query) Promise<Rows>:
+    sql String = q.sql()
+    if sql.size == 0:
+        return Promise::fail("db: bad query cmd\n")
+    if q.cmd == "select":
+        return self.query(sql)
+    match self.exec(sql):
+        case fail(e):
+            return Promise::fail(e)
+        case pending():
+            return Promise::pending()
+        case ok(done):
+    empty Rows
+    return Promise::ok(empty)
