@@ -1,4 +1,18 @@
-# db
+<p align="center">
+  <img src="https://raw.githubusercontent.com/uranest/core/main/assets/logo.png" width="110" alt="Ura">
+</p>
+
+<h1 align="center">db</h1>
+
+<p align="center">
+  Database facade for <a href="https://github.com/uranest/ura">ura</a>. SQLite and Postgres.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/version-0.0.1-2F74E8" alt="version 0.0.1">
+</p>
+
+---
 
 Database facade for Ura. SQLite and Postgres. Same `Db` shape for more drivers later.
 
@@ -49,10 +63,19 @@ db.connect(login)
 ## Query helper
 
 ```ura
-q Query = {cmd: "select", table: "t", cols: ["x"]}
+q Query = Query::select("t").cols(["x"])
 match db.execute(q):
     case ok(rows): io::out($"rows={rows.size}\n")
     case fail(e):  io::err(e.chars())
+```
+
+Joins stay on the query as `QueryJoin` rows:
+
+```ura
+q Query = Query::select("slots")
+    .join("rooms", "rooms.id", "slots.roomId")
+    .join("venues", "venues.id", "rooms.venueId")
+    .cols(["slots.id", "rooms.name", "venues.name"])
 ```
 
 Bound values:
@@ -78,7 +101,8 @@ Postgres uses `$1`, `$2`. SQLite uses `?`.
 - [uranest/sqlite](https://github.com/uranest/sqlite) — raw bindings
 - [uranest/postgres](https://github.com/uranest/postgres) — raw bindings
 
-## Examples
+## Used by
 
-This is a reusable library. It stays in [uranest](https://github.com/uranest).
-Apps and demos that use it live on [mohammedhrima](https://github.com/mohammedhrima).
+This library stays in [uranest](https://github.com/uranest). These apps use it:
+
+- [Atelier](https://github.com/mohammedhrima/booking) — Open studios, held sessions, and notes.

@@ -2,7 +2,7 @@ fn selectSql() String:
     sql String = "select "
     sql.join(self.colsCsv().chars())
     sql.join(" from ")
-    sql.join(self.table.chars())
+    sql.join(self.fromSql().chars())
     if self.where.size > 0:
         sql.join(" where ")
         sql.join(self.where.chars())

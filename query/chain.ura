@@ -1,0 +1,47 @@
+pub fn select(table String) Query:
+    q Query
+    q.cmd = "select"
+    q.table = table
+    return q
+
+pub fn insert(table String) Query:
+    q Query
+    q.cmd = "insert"
+    q.table = table
+    return q
+
+pub fn update(table String) Query:
+    q Query
+    q.cmd = "update"
+    q.table = table
+    return q
+
+pub fn delete(table String) Query:
+    q Query
+    q.cmd = "delete"
+    q.table = table
+    return q
+
+fn cols(names Array<String>) Query:
+    self.cols = names
+    return self
+
+fn join(table String, left String, right String) Query:
+    self.joins.push({table: table, left: left, right: right})
+    return self
+
+fn where(text String) Query:
+    self.where = text
+    return self
+
+fn order(text String) Query:
+    self.order = text
+    return self
+
+fn set(text String) Query:
+    self.set = text
+    return self
+
+fn values(text String) Query:
+    self.values = text
+    return self

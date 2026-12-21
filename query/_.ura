@@ -1,6 +1,17 @@
+struct QueryJoin:
+    table String
+    left String
+    right String
+
+operator = (left &QueryJoin, right &QueryJoin):
+    left.table = right.table
+    left.left = right.left
+    left.right = right.right
+
 struct Query:
     cmd String
     table String
+    joins Array<QueryJoin>
     cols Array<String>
     where String
     values String
@@ -18,6 +29,19 @@ struct Query:
             sql.join(self.cols[i].chars())
         return sql
 
+    fn fromSql() String:
+        sql String = self.table
+        for i in Range::new(0, self.joins.size):
+            item QueryJoin
+            item = self.joins[i]
+            sql.join(" join ")
+            sql.join(item.table.chars())
+            sql.join(" on ")
+            sql.join(item.left.chars())
+            sql.join(" = ")
+            sql.join(item.right.chars())
+        return sql
+
     fn sql() String:
         if self.cmd == "select":
             return self.selectSql()
@@ -32,10 +56,12 @@ struct Query:
         return ""
 
     use "./sql"
+    use "./chain"
 
 operator = (left &Query, right &Query):
     left.cmd = right.cmd
     left.table = right.table
+    left.joins = right.joins
     left.cols = right.cols
     left.where = right.where
     left.values = right.values

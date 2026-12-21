@@ -4,6 +4,7 @@
 //     match db.connect("app.db"):
 //         db.exec("create table t(x integer)")
 //     db.shutdown()
+//     q Query = Query::select("t").cols(["x"]).where("x = 1")
 
 use "@/core"
 use "@/sqlite"
