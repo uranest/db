@@ -35,6 +35,11 @@ ura install db
 
 Pulls `@/sqlite`, `@/postgres` (and `@/core` / `@/cstd`).
 
+```
+make          # install sqlite and postgres C libraries if they are missing
+make check
+```
+
 ## Open and run SQL
 
 ```ura
