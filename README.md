@@ -93,6 +93,20 @@ db.execParams("insert into t(name) values (?)", args)
 
 Postgres uses `$1`, `$2`. SQLite uses `?`.
 
+## Migrate
+
+Apps inherit `Migrate` and call `add` on each schema or seed step. `add` keeps the first failure in `last`.
+
+```ura
+use "@/core"
+use "@/db"
+
+struct AppMigrate from Migrate:
+    fn createAll() Status:
+        if not self.add(Status::ok()):
+            return Status::fail(self.last)
+        return Status::ok()
+```
 
 ## Drivers
 

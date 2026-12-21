@@ -1,0 +1,13 @@
+struct Migrate:
+    last String
+
+    fn add(got Status) bool:
+        match got:
+            case fail(e):
+                self.last = e
+                return False
+            case pending():
+                self.last = "schema pending\n"
+                return False
+            case ok():
+                return True

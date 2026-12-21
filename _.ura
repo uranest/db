@@ -5,6 +5,7 @@
 //         db.exec("create table t(x integer)")
 //     db.shutdown()
 //     q Query = Query::select("t").cols(["x"]).where("x = 1")
+//     struct AppMigrate from Migrate:
 
 use "@/core"
 use "@/sqlite"
@@ -12,3 +13,4 @@ use "@/postgres"
 
 use "./query"
 use "./driver"
+use "./migrate"

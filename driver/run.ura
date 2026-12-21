@@ -26,6 +26,23 @@ fn queryParams(sql String, args Array<String>) Promise<Rows>:
         return self.postgres.queryParams(sql, args)
     return self.sqlite.queryParams(sql, args)
 
+fn execParamsId(sql String, args Array<String>) Promise<i32>:
+    if not self.open:
+        return Promise::fail("db: not open\n")
+    if self.kind == Driver::POSTGRES:
+        back String = sql + " RETURNING id"
+        rows Rows = match self.postgres.queryParams(back, args):
+                    case fail(e):
+                        return Promise::fail(e)
+                    case pending():
+                        return Promise::pending()
+                    case ok(got):
+                        got
+        if rows.size == 0:
+            return Promise::fail("db: insert id missing\n")
+        return Promise::ok(rows[0][0].to<i32>())
+    return self.sqlite.execParamsId(sql, args)
+
 fn changes() i32:
     if not self.open:
         return 0
