@@ -1,4 +1,4 @@
-pub fn create(kind Driver) Db:
+pub fn new(kind Driver) Db:
     emptySqlite Sqlite
     emptyPostgres Postgres
     return {kind: kind, sqlite: emptySqlite, postgres: emptyPostgres, open: False}
@@ -13,7 +13,7 @@ fn open(path String) Status:
                   case pending(): return Status::fail("db: open pending\n")
                   case ok(s):     s
     self.open = True
-    return Status::ok(0)
+    return Status::ok()
 
 fn open(login Login) Status:
     if self.kind != Driver::POSTGRES:
@@ -23,7 +23,7 @@ fn open(login Login) Status:
                     case pending(): return Status::fail("db: open pending\n")
                     case ok(s):     s
     self.open = True
-    return Status::ok(0)
+    return Status::ok()
 
 fn connect(path String) Status:
     return self.open(path)
@@ -33,24 +33,24 @@ fn connect(login Login) Status:
 
 fn close() Status:
     if not self.open:
-        return Status::ok(0)
+        return Status::ok()
     if self.kind == Driver::POSTGRES:
         match self.postgres.close():
             case fail(e):
                 return Status::fail(e)
             case pending():
                 return Status::fail("db: close pending\n")
-            case ok(done):
+            case ok():
                 self.open = False
-                return Status::ok(0)
+                return Status::ok()
     match self.sqlite.close():
         case fail(e):
             return Status::fail(e)
         case pending():
             return Status::fail("db: close pending\n")
-        case ok(done):
+        case ok():
             self.open = False
-            return Status::ok(0)
+            return Status::ok()
 
 fn shutdown() Status:
     return self.close()

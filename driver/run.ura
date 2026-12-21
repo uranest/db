@@ -44,6 +44,6 @@ fn execute(q Query) Promise<Rows>:
             return Promise::fail(e)
         case pending():
             return Promise::pending()
-        case ok(done):
+        case ok():
     empty Rows
     return Promise::ok(empty)

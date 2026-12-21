@@ -1,7 +1,7 @@
 struct Query:
     cmd String
     table String
-    cols String
+    cols Array<String>
     where String
     values String
     set String
@@ -11,7 +11,12 @@ struct Query:
     fn colsCsv() String:
         if self.cols.size == 0:
             return "*"
-        return self.cols
+        sql String
+        for i in Range::new(0, self.cols.size):
+            if i > 0:
+                sql.join(", ")
+            sql.join(self.cols[i].chars())
+        return sql
 
     fn sql() String:
         if self.cmd == "select":

@@ -1,6 +1,6 @@
 // uranest/db — driver facade over @/sqlite and @/postgres.
 //
-//     db Db = Db::create(Driver::SQLITE)
+//     db Db = Db::new(Driver::SQLITE)
 //     match db.connect("app.db"):
 //         db.exec("create table t(x integer)")
 //     db.shutdown()
