@@ -1,16 +1,35 @@
 // uranest/db — driver facade over @/sqlite and @/postgres.
 //
-//     db Db = Db::new(Driver::SQLITE)
+//     db Db = Db::new(Db::Driver::SQLITE)
 //     match db.connect("app.db"):
 //         db.exec("create table t(x integer)")
 //     db.shutdown()
-//     q Query = Query::select("t").cols(["x"]).where("x = 1")
-//     struct AppMigrate from Migrate:
+//     q Db::Query = Db::Query::select("t").cols(["x"]).where("x = 1")
+//     struct AppMigrate from Db::Migrate:
 
 use "@/core"
 use "@/sqlite"
 use "@/postgres"
 
-use "./query"
+mod Db:
+    use "./kind"
+    use "./query"
+    use "./migrate"
+
 use "./driver"
-use "./migrate"
+
+operator = (left &Db::QueryJoin, right &Db::QueryJoin):
+    left.table = right.table
+    left.left = right.left
+    left.right = right.right
+
+operator = (left &Db::Query, right &Db::Query):
+    left.cmd = right.cmd
+    left.table = right.table
+    left.joins = right.joins
+    left.cols = right.cols
+    left.where = right.where
+    left.values = right.values
+    left.set = right.set
+    left.order = right.order
+    left.body = right.body

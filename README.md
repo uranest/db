@@ -20,7 +20,7 @@ Database facade for Ura. SQLite and Postgres. Same `Db` shape for more drivers l
   your app
      │
      ▼
-  Db::new(Driver::SQLITE)
+  Db::new(Db::Driver::SQLITE)
      │
      ▼
   @/sqlite  →  libsqlite3
@@ -45,17 +45,17 @@ make check
 ```ura
 use "@/db"
 
-db Db = Db::new(Driver::SQLITE)
+db Db = Db::new(Db::Driver::SQLITE)
 match db.connect("app.db"):
     db.exec("create table t(x integer)")
 db.shutdown()
 ```
 
-Postgres `connect` takes `Login`:
+Postgres `connect` takes `Postgres::Login`:
 
 ```ura
-db Db = Db::new(Driver::POSTGRES)
-login Login = {
+db Db = Db::new(Db::Driver::POSTGRES)
+login Postgres::Login = {
     host: "127.0.0.1",
     port: 5432,
     user: "ura",
@@ -68,16 +68,16 @@ db.connect(login)
 ## Query helper
 
 ```ura
-q Query = Query::select("t").cols(["x"])
+q Db::Query = Db::Query::select("t").cols(["x"])
 match db.execute(q):
     case ok(rows): io::out($"rows={rows.size}\n")
     case fail(e):  io::err(e.chars())
 ```
 
-Joins stay on the query as `QueryJoin` rows:
+Joins stay on the query as `Db::QueryJoin` rows:
 
 ```ura
-q Query = Query::select("slots")
+q Db::Query = Db::Query::select("slots")
     .join("rooms", "rooms.id", "slots.roomId")
     .join("venues", "venues.id", "rooms.venueId")
     .cols(["slots.id", "rooms.name", "venues.name"])
@@ -95,13 +95,13 @@ Postgres uses `$1`, `$2`. SQLite uses `?`.
 
 ## Migrate
 
-Apps inherit `Migrate` and call `add` on each schema or seed step. `add` keeps the first failure in `last`.
+Apps inherit `Db::Migrate` and call `add` on each schema or seed step. `add` keeps the first failure in `last`.
 
 ```ura
 use "@/core"
 use "@/db"
 
-struct AppMigrate from Migrate:
+struct AppMigrate from Db::Migrate:
     fn createAll() Status:
         if not self.add(Status::ok()):
             return Status::fail(self.last)
@@ -112,8 +112,8 @@ struct AppMigrate from Migrate:
 
 | Enum | Status |
 |---|---|
-| `Driver::SQLITE` | works |
-| `Driver::POSTGRES` | works |
+| `Db::Driver::SQLITE` | works |
+| `Db::Driver::POSTGRES` | works |
 
 ## See also
 

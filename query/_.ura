@@ -3,15 +3,11 @@ struct QueryJoin:
     left String
     right String
 
-operator = (left &QueryJoin, right &QueryJoin):
-    left.table = right.table
-    left.left = right.left
-    left.right = right.right
 
 struct Query:
     cmd String
     table String
-    joins Array<QueryJoin>
+    joins Array<Db::QueryJoin>
     cols Array<String>
     where String
     values String
@@ -32,7 +28,7 @@ struct Query:
     fn fromSql() String:
         sql String = self.table
         for i in Range::new(0, self.joins.size):
-            item QueryJoin
+            item Db::QueryJoin
             item = self.joins[i]
             sql.join(" join ")
             sql.join(item.table.chars())
@@ -58,13 +54,3 @@ struct Query:
     use "./sql"
     use "./chain"
 
-operator = (left &Query, right &Query):
-    left.cmd = right.cmd
-    left.table = right.table
-    left.joins = right.joins
-    left.cols = right.cols
-    left.where = right.where
-    left.values = right.values
-    left.set = right.set
-    left.order = right.order
-    left.body = right.body
