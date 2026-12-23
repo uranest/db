@@ -124,7 +124,7 @@ struct AppMigrate from Db::Migrate:
 
 This library stays in [uranest](https://github.com/uranest). These apps use it:
 
-- [Atelier](https://github.com/mohammedhrima/booking) — Open studios, held sessions, and notes.
+- [Atelier](https://github.com/mohammedhrima/ura-booking) — Open studios, held sessions, and notes.
 
 ## Ura
 
