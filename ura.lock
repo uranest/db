@@ -1,4 +1,4 @@
-dep cstd 0.0.1 https://github.com/uranest/cstd 74d7672
-dep core 0.0.1 https://github.com/uranest/core 7adc918
-dep sqlite 0.0.1 https://github.com/uranest/sqlite ff101a1
-dep postgres 0.0.1 https://github.com/uranest/postgres 0
+dep cstd 0.0.1 https://github.com/uranest/cstd dce1aff
+dep core 0.0.1 https://github.com/uranest/core 8c98be9
+dep sqlite 0.0.1 https://github.com/uranest/sqlite 1276b32
+dep postgres 0.0.1 https://github.com/uranest/postgres 19fd7ef
