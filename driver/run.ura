@@ -1,11 +1,5 @@
 fn fromSqlite(src Sqlite::Rows) Rows:
-    out Rows
-    for i in Range::new(0, src.size):
-        row Row
-        for j in Range::new(0, src[i].size):
-            row.push(src[i][j])
-        out.push(row)
-    return out
+    return src
 
 fn exec(sql String) Status:
     if not self.open:

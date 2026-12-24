@@ -28,14 +28,12 @@ struct Query:
     fn fromSql() String:
         sql String = self.table
         for i in Range::new(0, self.joins.size):
-            item Db::QueryJoin
-            item = self.joins[i]
             sql.join(" join ")
-            sql.join(item.table.chars())
+            sql.join(self.joins[i].table.chars())
             sql.join(" on ")
-            sql.join(item.left.chars())
+            sql.join(self.joins[i].left.chars())
             sql.join(" = ")
-            sql.join(item.right.chars())
+            sql.join(self.joins[i].right.chars())
         return sql
 
     fn sql() String:

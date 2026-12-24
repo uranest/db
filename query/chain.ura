@@ -1,26 +1,14 @@
 pub fn select(table String) Query:
-    q Query
-    q.cmd = "select"
-    q.table = table
-    return q
+    return {cmd: "select", table: table}
 
 pub fn insert(table String) Query:
-    q Query
-    q.cmd = "insert"
-    q.table = table
-    return q
+    return {cmd: "insert", table: table}
 
 pub fn update(table String) Query:
-    q Query
-    q.cmd = "update"
-    q.table = table
-    return q
+    return {cmd: "update", table: table}
 
 pub fn delete(table String) Query:
-    q Query
-    q.cmd = "delete"
-    q.table = table
-    return q
+    return {cmd: "delete", table: table}
 
 fn cols(names Array<String>) Query:
     self.cols = names
