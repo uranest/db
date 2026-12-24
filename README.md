@@ -62,13 +62,9 @@ Postgres `open` takes `Postgres::Login`:
 
 ```ura
 db Db = Db::new(Db::Driver::POSTGRES)
-login Postgres::Login = {
-    host: "127.0.0.1",
-    port: 5432,
-    user: "ura",
-    password: "ura",
-    name: "ura"
-}
+login Postgres::Login = Postgres::Login::new("127.0.0.1", 5432)
+login.account = Postgres::User::new("ura", "", "ura")
+login.name = "ura"
 match db.open(login):
     case fail(why): io::fatal(why)
     case ok():
@@ -116,6 +112,8 @@ struct AppMigrate from Db::Migrate:
             return Status::fail(self.last)
         return Status::ok()
 ```
+
+`db.addUser(user)` takes `Db::User::new(name, role, password)`. Postgres creates the role. SQLite returns that this database has no users.
 
 ## Drivers
 

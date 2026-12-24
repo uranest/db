@@ -15,6 +15,12 @@ mod Db:
     use "./kind"
     use "./query"
     use "./migrate"
+    use "./user"
+
+operator = (left &Db::User, right &Db::User):
+    left.name = right.name
+    left.role = right.role
+    left.password = right.password
 
 use "./driver"
 

@@ -1,0 +1,8 @@
+fn addUser(user Db::User) Status:
+    if not self.open:
+        return Status::fail("db: not open\n")
+    if self.kind == Db::Driver::POSTGRES:
+        account Postgres::User = Postgres::User::new(user.name, user.role, user.password)
+        return self.postgres.addUser(account)
+    account Sqlite::User = Sqlite::User::new(user.name, user.role, user.password)
+    return self.sqlite.addUser(account)
