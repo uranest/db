@@ -45,15 +45,20 @@ make check
 ## Open and run SQL
 
 ```ura
+use "@/core"
 use "@/db"
 
-db Db = Db::new(Db::Driver::SQLITE)
-match db.connect("app.db"):
+fn main() i32:
+    db Db = Db::new(Db::Driver::SQLITE)
+    match db.open("app.db"):
+        case fail(why): io::fatal(why)
+        case ok():
     db.exec("create table t(x integer)")
-db.shutdown()
+    db.close()
+    return 0
 ```
 
-Postgres `connect` takes `Postgres::Login`:
+Postgres `open` takes `Postgres::Login`:
 
 ```ura
 db Db = Db::new(Db::Driver::POSTGRES)
@@ -64,7 +69,9 @@ login Postgres::Login = {
     password: "ura",
     name: "ura"
 }
-db.connect(login)
+match db.open(login):
+    case fail(why): io::fatal(why)
+    case ok():
 ```
 
 ## Query helper

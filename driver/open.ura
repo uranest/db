@@ -5,7 +5,7 @@ pub fn new(kind Db::Driver) Db:
 
 fn open(path String) Status:
     if self.kind == Db::Driver::POSTGRES:
-        return Status::fail("db: postgres connect takes Login\n")
+        return Status::fail("db: postgres open takes Login\n")
     if self.kind != Db::Driver::SQLITE:
         return Status::fail("db: unknown driver\n")
     self.sqlite = match Sqlite::open(path):
@@ -17,19 +17,13 @@ fn open(path String) Status:
 
 fn open(login Postgres::Login) Status:
     if self.kind != Db::Driver::POSTGRES:
-        return Status::fail("db: sqlite connect takes a path\n")
+        return Status::fail("db: sqlite open takes a path\n")
     self.postgres = match Postgres::open(login):
                     case fail(e):   return Status::fail(e)
                     case pending(): return Status::fail("db: open pending\n")
                     case ok(s):     s
     self.open = True
     return Status::ok()
-
-fn connect(path String) Status:
-    return self.open(path)
-
-fn connect(login Postgres::Login) Status:
-    return self.open(login)
 
 fn close() Status:
     if not self.open:
@@ -51,6 +45,3 @@ fn close() Status:
         case ok():
             self.open = False
             return Status::ok()
-
-fn shutdown() Status:
-    return self.close()
